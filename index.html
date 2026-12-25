@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ma Skincare</title>
+<meta name="claude:search" content="Appli de routine skincare en français : les étapes du matin et du soir à cocher, le planning de la semaine modifiable et un calendrier de suivi avec une série de jours. Décor de salle de bain rose pastel avec un lapin caramel à l'oreille pliée qui réagit. Autres noms : planning skincare, routine beauté, habit tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffb3d1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ma Skincare">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffe3ee,#2b1426);--card:light-dark(#fff,#40203a);--ink:light-dark(#4b1c38,#ffe9f3);--soft:light-dark(#8a4f70,#dfaecb);--line:light-dark(#ffc9de,#8a5a7d);--rose:light-dark(#d42a72,#ff8fbd);--on:light-dark(#fff,#3a0f27);--nuit:light-dark(#6a4bb0,#b79cf5);--poil:#dc9f66;--poil2:#c07f48;--clair:#fff0dc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0;padding:0}h1,h2,h3{font-weight:600;line-height:1.1}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-v="jour">
+<style>
+.hero{position:relative;overflow:hidden;color:#4b1c38;background:#ffb3d1;padding-top:env(safe-area-inset-top)}
+.hero.soir{color:#fff;background:#5b3b8c}
+.hero header{position:relative;z-index:2;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero h1{font-size:clamp(32px,9vw,42px)}
+.seg{display:flex;background:#ffffff59;border-radius:99px;padding:4px;flex:none}
+.seg button{min-height:44px;padding:0 15px;border-radius:99px;font-weight:500}
+.seg [aria-pressed=true]{background:#fff;color:#4b1c38}
+#scene{display:block;width:100%;height:min(75vw,360px);margin-top:-30px;overflow:visible}.hero header,#bulle{z-index:2}
+#bulle{position:absolute;left:max(14px,calc(50% - 245px));top:calc(env(safe-area-inset-top) + 74px);max-width:min(36%,190px);background:#fff;color:#4b1c38;border-radius:20px 20px 4px 20px;padding:10px 14px;font-weight:500;font-size:16px;line-height:1.25}
+.oreille{transform-box:fill-box;animation:or 5s ease-in-out infinite}.og{transform-origin:60% 100%}.od{transform-origin:25% 100%;animation-delay:.25s}
+@keyframes or{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(7deg)}95%{transform:rotate(-4deg)}}
+.yeux{transform-box:fill-box;transform-origin:center;animation:cl 4.2s infinite}@keyframes cl{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+.saute{animation:sa .55s ease-out}@keyframes sa{40%{transform:translateY(-14px)}75%{transform:translateY(3px)}}
+.coeur{animation:co .4s ease-out}@keyframes co{from{opacity:0;transform:translateY(12px)}}
+@media(min-width:760px){.hero{position:fixed;inset:0 54% 0 0;display:flex;flex-direction:column}.hero header{flex-wrap:wrap}#scene{height:34.500vw;margin:auto 0 0}#bulle{top:auto;bottom:24vw;left:20px;max-width:32%}main{margin-left:46%;padding-top:24px!important}nav{left:46%!important}}
+@media(max-width:759px){body:not([data-v=jour]) .hero{display:none}body:not([data-v=jour]) main{padding-top:calc(24px + env(safe-area-inset-top))}}
+</style>
+<section class="hero" id="hero" aria-label="Routine du moment">
+  <header><h1 id="titre">Ma Skincare</h1>
+    <div class="seg" role="group" aria-label="Moment de la journée"><button id="seg-m">Matin</button><button id="seg-s">Soir</button></div></header>
+  <p id="bulle" aria-live="polite"></p>
+  <svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+</section>
+
+<style>
+main{padding:18px 16px calc(104px + env(safe-area-inset-bottom))}
+main>section{max-width:620px;margin:auto}
+main h2{font-size:32px;margin-bottom:6px}.sous{color:var(--soft);margin-bottom:18px}
+#etapes{list-style:none;display:grid;gap:10px}
+.et{width:100%;min-height:68px;display:flex;align-items:center;gap:13px;padding:9px 14px 9px 10px;border-radius:22px;background:var(--card);text-align:left;transition:background .2s}
+.et svg.ic{width:50px;height:50px;flex:none}
+.et b{font-weight:500;font-size:18px;line-height:1.2;display:block}.et small{font-size:14px;color:var(--soft)}
+.et span{flex:1}
+.rond{width:34px;height:34px;flex:none;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center}
+.rond svg{width:20px;opacity:0}
+.et[aria-pressed=true]{background:light-dark(#ffcfe1,#6b2f55)}.et[aria-pressed=true] small{color:inherit}
+.et[aria-pressed=true] .rond{background:var(--rose);border-color:var(--rose);color:var(--on)}.et[aria-pressed=true] .rond svg{opacity:1}
+.vide{background:var(--card);border-radius:22px;padding:22px}
+</style>
+<main>
+  <section id="v-jour"><ul id="etapes"></ul></section>
+
+<style>
+.jr{background:var(--card);border-radius:24px;padding:16px;margin-bottom:12px}
+.jr.auj{outline:3px solid var(--rose);outline-offset:-3px}
+.jr>div:first-child{display:flex;align-items:center;gap:10px;margin-bottom:10px;min-height:44px}
+.jr h3{font-size:23px}.tag{font-size:14px;font-weight:500;background:var(--nuit);color:light-dark(#fff,#2b1426);padding:3px 11px;border-radius:99px}
+.mod{margin-left:auto;min-height:44px;padding:0 4px;color:var(--rose);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.deux h4{margin:0 0 4px;font-weight:600;font-size:15px;color:var(--rose)}.deux div+div h4{color:var(--nuit)}
+.deux ul{list-style:none;font-size:15px;line-height:1.3}.deux li{padding:4px 0}.deux i{font-style:normal;color:var(--soft)}
+.lien{min-height:48px;padding:0 18px;border-radius:99px;border:2px solid var(--line);font-weight:500}
+</style>
+  <section id="v-semaine" hidden><h2>La semaine</h2><p class="sous">Touche « Modifier » pour changer un produit ou l'ordre.</p>
+    <div id="jours"></div><button class="lien" id="origine">Remettre le planning d'origine</button></section>
+
+<style>
+.serie{display:flex;align-items:center;gap:16px;background:var(--rose);color:var(--on);border-radius:26px;padding:18px 22px;margin:14px 0 12px}
+.serie strong{flex:none;font-size:68px;line-height:1;font-weight:600}.serie span{font-size:18px;line-height:1.3}
+.boite{background:var(--card);border-radius:26px;padding:16px;margin-bottom:12px}
+.mois{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mois h3{font-size:21px}
+.mois button{width:44px;height:44px;border-radius:50%}.mois button:disabled{opacity:.25}.mois svg{width:22px;display:block;margin:auto}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:15px}
+.cal em{font-style:normal;color:var(--soft);font-size:14px}
+.cal i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:linear-gradient(90deg,var(--g,transparent) 50%,var(--d,transparent) 50%)}
+.cal .m{--g:light-dark(#ffb3d1,#c43d78)}.cal .s{--d:light-dark(#cdbaf7,#6a4bb0)}.cal .auj{box-shadow:0 0 0 2.5px var(--rose)}.cal .f{color:var(--soft);opacity:.55}
+.boite p{font-size:15px;color:var(--soft);margin-top:12px}
+.poils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.poils button{padding:8px 2px;border-radius:18px;font-size:15px;border:2.5px solid transparent}.poils [aria-pressed=true]{border-color:var(--rose)}.poils svg{width:100%;max-width:92px;display:block;margin:0 auto 2px}
+</style>
+  <section id="v-suivi" hidden><h2>Ton suivi</h2>
+    <div class="serie"><strong id="nb">0</strong><span id="nbt"></span></div>
+    <div class="boite"><div class="mois"><button id="prec" aria-label="Mois précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="mois"></h3><button id="suiv" aria-label="Mois suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="cal" id="cal"></div><p>Moitié rose : routine du matin finie. Moitié lilas : routine du soir finie.</p></div>
+    <div class="boite"><h3>Ton lapin</h3><div class="poils" id="poils"></div></div></section>
+</main>
+
+<style>
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-height:58px;border-radius:18px;font-size:14px;font-weight:500;color:var(--soft)}
+nav svg{width:26px;height:26px;display:block;margin:0 auto 1px}nav [aria-current]{color:var(--rose);background:var(--bg)}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:88%;background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:760px){dialog{margin:auto;border-radius:28px}}
+dialog::backdrop{background:#2b1426a6}
+dialog h2{font-size:26px}dialog .seg{background:var(--line);margin:12px 0;width:max-content}
+.li{background:var(--card);border-radius:18px;padding:8px;margin-bottom:8px}
+.li input[type=text],#nouveau{width:100%;height:46px;font-size:17px;border:2px solid var(--line);border-radius:13px;background:var(--bg);padding:0 12px}
+.li>div{display:flex;align-items:center;gap:2px;margin-top:4px}.li label{display:flex;align-items:center;gap:8px;min-height:44px;flex:1;padding-left:4px;font-size:15px}
+.li label input{width:22px;height:22px;accent-color:var(--rose)}.li div button{width:44px;height:44px}.li div button:disabled{opacity:.25}.li div svg{width:22px;display:block;margin:auto}
+.aj{display:flex;gap:8px;margin:12px 0}.plein{flex:none;min-height:48px;padding:0 20px;border-radius:99px;background:var(--rose);color:var(--on);font-weight:500}
+.pied{display:flex;justify-content:space-between;gap:8px;align-items:center}
+</style>
+<nav aria-label="Pages">
+  <button id="n-jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5.5-6"/></svg>Aujourd'hui</button>
+  <button id="n-semaine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 2.8v4M16 2.8v4M4 10.5h16"/></svg>Semaine</button>
+  <button id="n-suivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M12 20.5C5 15.8 3 12.300 3 9.200A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 2.200c0 3.100-2 6.600-9 11.300z"/></svg>Suivi</button>
+</nav>
+<dialog id="dlg" aria-labelledby="dlg-t"><h2 id="dlg-t"></h2>
+  <div class="seg" role="group" aria-label="Routine à modifier"><button id="e-m">Matin</button><button id="e-s">Soir</button></div>
+  <div id="lignes"></div>
+  <form class="aj" id="aj"><input id="nouveau" type="text" maxlength="60" placeholder="Nouveau produit" aria-label="Nouveau produit"><button class="plein">Ajouter</button></form>
+  <div class="pied"><button class="lien" id="annule" hidden>Annuler la suppression</button><button class="plein" id="ok" style="margin-left:auto">Terminé</button></div>
+</dialog>
+
+<script>
+{
+/* ---------- Le planning d'origine : [nom, précision, facultatif] ---------- */
+const NET=['Nettoyant doux'],NIA=['Niacinamide','si sérum'],YEUX=['Hyalu B5 Yeux'],ALT=['Dr. Althea 345 Relief Cream'],CR=['345 Relief Cream'],SPF=['SPF 50+'],
+  MIST=['Cream Mist','',1],RET=['Retinol Shot 0,1 %'],PAD=['Medicube Zero Pore Pad','sans frotter'];
+const JOURS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const BASE=[
+  {m:[NET,NIA,YEUX,ALT,SPF], s:[NET,MIST,ALT]},
+  {m:[NET,NIA,YEUX,CR,SPF],  s:[NET,RET,CR]},
+  {m:[NET,MIST,YEUX,CR,SPF], s:[NET,MIST,CR]},
+  {m:[NET,NIA,YEUX,CR,SPF],  s:[NET,PAD,CR]},
+  {m:[NET,MIST,YEUX,CR,SPF], s:[NET,MIST,CR]},
+  {m:[NET,NIA,YEUX,CR,SPF],  s:[NET,RET,CR]},
+  {m:[NET,MIST,YEUX,CR,SPF], s:[NET,MIST,CR]}];
+const origine=()=>BASE.map((j,a)=>Object.fromEntries(['m','s'].map(k=>[k,j[k].map((e,b)=>({id:a+k+b,n:e[0],p:e[1]||'',f:!!e[2]}))])));
+
+/* ---------- Sauvegarde sur le téléphone ---------- */
+const CLE='ma-skincare.v1';
+let D={plan:origine(),fait:{},poil:'Noisette'};
+try{const x=JSON.parse(localStorage.getItem(CLE));if(x&&Array.isArray(x.plan)&&x.plan.length===7)D={...D,...x}}catch{}
+const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(D))}catch{}};
+
+/* ---------- Outils ---------- */
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cleDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// La journée change à 4 h du matin : une routine faite à 1 h compte pour la veille.
+const jourJ=()=>{const d=new Date();d.setHours(d.getHours()-4);return d};
+const numJ=d=>(d.getDay()+6)%7;
+const moment=()=>{const h=new Date().getHours();return h>=4&&h<15?'m':'s'};
+const coche='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l5 5L19.500 7"/></svg>';
+
+/* ---------- Dessins des produits (48 x 48) ---------- */
+const flacon=(c,o)=>`<rect x="19" y="4" width="10" height="11" rx="5" fill="${o}"/><rect x="17" y="13" width="14" height="6" rx="2" fill="#fff"/><rect x="12" y="18" width="24" height="27" rx="7" fill="${c}"/><path d="M29 18h0a7 7 0 0 1 7 7v13a7 7 0 0 1-7 7z" fill="${o}" opacity=".45"/>`;
+const IC={
+ net:'<path d="M23 12V6h-8a4 4 0 0 0-4 3" fill="none" stroke="#ff9cc2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="11" width="11" height="7" rx="2" fill="#ff9cc2"/><rect x="11" y="17" width="26" height="28" rx="8" fill="#bfe9f7"/><path d="M29 17a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8z" fill="#8fd0e8"/><circle cx="20" cy="33" r="4" fill="#fff"/><circle cx="27" cy="28" r="2.500" fill="#fff"/>',
+ nia:flacon('#fff3b8','#f4b63f')+'<path d="M24 26c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#fff"/>',
+ ret:flacon('#cdbaf7','#7a57c7')+'<path d="M27 38a6.500 6.500 0 1 1-1-11.500A5.200 5.200 0 0 0 27 38z" fill="#fff"/>',
+ yeux:'<path d="M16 14h16l3 28a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z" fill="#9fd8f5"/><path d="M26 14h6l3 28a3 3 0 0 1-3 3h-4z" fill="#6fbde6"/><rect x="18" y="3" width="12" height="12" rx="3" fill="#2f7fb8"/><path d="M15 31q9-9 18 0q-9 9-18 0z" fill="#fff"/><circle cx="24" cy="31" r="3" fill="#2f7fb8"/>',
+ cr:'<rect x="7" y="11" width="34" height="12" rx="5" fill="#fff" stroke="#f3bfd4"/><rect x="5" y="21" width="38" height="23" rx="9" fill="#b7e6c3"/><path d="M32 21h2a9 9 0 0 1 9 9v5a9 9 0 0 1-9 9h-2z" fill="#86cc99"/><path d="M24 39c-6-4-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-2 5-8 9z" fill="#fff"/>',
+ spf:'<path d="M12 5h24l-3 30H15z" fill="#ffd86b"/><path d="M27 5h9l-3 30h-6z" fill="#fbbb3c"/><rect x="14" y="34" width="20" height="11" rx="3" fill="#ff8a5c"/><circle cx="24" cy="19" r="5" fill="#fff"/><path d="M24 10v2M24 26v2M15 19h2M31 19h2M17.800 12.800l1.400 1.400M28.800 23.800l1.400 1.400M30.200 12.800l-1.400 1.400M19.200 23.800l-1.400 1.400" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ mist:'<rect x="19" y="4" width="14" height="10" rx="3" fill="#ff7fb0"/><rect x="21" y="13" width="10" height="5" fill="#fff"/><rect x="15" y="17" width="22" height="28" rx="6" fill="#ffd3e3"/><path d="M30 17h1a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6h-1z" fill="#ffabc9"/><circle cx="12" cy="7" r="2" fill="#8fd0e8"/><circle cx="6" cy="4" r="1.700" fill="#8fd0e8"/><circle cx="6" cy="10" r="1.700" fill="#8fd0e8"/>',
+ pad:'<rect x="6" y="17" width="36" height="28" rx="8" fill="#ff9d8a"/><path d="M33 17h1a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-1z" fill="#ec7562"/><ellipse cx="24" cy="17" rx="18" ry="6" fill="#fff"/><circle cx="24" cy="10" r="7" fill="#ffe9e3" stroke="#f3b8ab"/><circle cx="24" cy="32" r="6" fill="#fff"/>',
+ autre:'<rect x="17" y="5" width="14" height="10" rx="3" fill="#ff7fb0"/><rect x="11" y="14" width="26" height="31" rx="8" fill="#ffe3ee" stroke="#f3a9c6"/><path d="M24 37c-6-4-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-2 5-8 9z" fill="#ff7fb0"/>'};
+const TYPE=[[/pad/i,'pad'],[/r[eé]tin/i,'ret'],[/spf|solaire/i,'spf'],[/yeux|eye/i,'yeux'],[/mist|brume|tonique|toner/i,'mist'],[/nettoy|cleans|huile|mousse/i,'net'],[/niacin|s[eé]rum|vitamin|acide/i,'nia'],[/cream|cr[eè]me|baume/i,'cr']];
+const ico=n=>IC[(TYPE.find(t=>t[0].test(n))||[,'autre'])[1]];
+
+/* ---------- Le lapin (dessin original) ---------- */
+const POILS={Noisette:['#dc9f66','#c07f48','#fff0dc'],Perle:['#b9b4c4','#958ea6','#f7f3fa'],Cacao:['#8d5a44','#6f4232','#f3dcc8'],Vanille:['#f3d9ae','#dfba83','#fffaf0']};
+const lapin=(h,p)=>{const[a,b,c]=POILS[p]||POILS.Noisette;
+ const yeux={ouvert:`<g class="yeux"><ellipse cx="88" cy="112" rx="10" ry="12.500" fill="#3b1d1a"/><ellipse cx="152" cy="112" rx="10" ry="12.500" fill="#3b1d1a"/></g><circle cx="91.500" cy="107" r="3.800" fill="#fff"/><circle cx="155.500" cy="107" r="3.800" fill="#fff"/><circle cx="85" cy="117" r="1.800" fill="#fff"/><circle cx="149" cy="117" r="1.800" fill="#fff"/>`,
+  dodo:'<path d="M77 111q11 10 22 0M141 111q11 10 22 0" fill="none" stroke="#3b1d1a" stroke-width="4.500" stroke-linecap="round"/>',
+  content:'<path d="M77 116q11-14 22 0M141 116q11-14 22 0" fill="none" stroke="#3b1d1a" stroke-width="4.500" stroke-linecap="round"/>'}[h];
+ return `<path d="M58 240c-6-54 20-84 62-84s68 30 62 84z" fill="${a}"/><path d="M150 164c24 12 36 38 32 76h-30z" fill="${b}" opacity=".55"/><path d="M88 240c-4-40 10-62 32-62s36 22 32 62z" fill="${c}"/>
+ <g class="oreille og"><path d="M74 72C54 34 48-20 68-42c15-12 34 14 40 52 3 20 4 36 2 48z" fill="${a}"/><path d="M96-24c7 12 10 22 12 34 3 20 4 36 2 48l-12 4c2-30 2-58-2-86z" fill="${b}" opacity=".5"/><path d="M84 56C72 26 64-8 74-26c9-6 18 16 22 40 2 14 3 26 1 36z" fill="#f7b3b8"/></g>
+ <g class="oreille od"><path d="M130 58c-2-26 6-58 22-72l40 14c-8 24-14 46-26 70z" fill="${b}"/><path d="M142 54c-1-20 4-42 14-54l20 8c-5 18-10 32-18 48z" fill="#f7b3b8"/><path d="M148-10c14-20 46-14 60 10 12 21 12 48 1 53-13 5-24-12-34-28-9-14-26-20-27-35z" fill="${a}"/><path d="M190-16c8 4 14 10 18 16 12 21 12 48 1 53-4 1-8 0-12-3 6-20 4-46-7-66z" fill="${b}" opacity=".5"/></g>
+ <path d="M120 44c40 0 66 26 69 62 3 40-29 64-69 64s-72-24-69-64c3-36 29-62 69-62z" fill="${a}"/>
+ <path d="M160 58c18 11 27 28 29 48 3 40-29 64-69 64 42-12 60-52 40-112z" fill="${b}" opacity=".35"/>
+ <g fill="${c}"><circle cx="106" cy="143" r="18"/><circle cx="134" cy="143" r="18"/><ellipse cx="120" cy="154" rx="16" ry="13"/></g>
+ <circle cx="70" cy="136" r="11" fill="#ff8fa8" opacity=".6"/><circle cx="170" cy="136" r="11" fill="#ff8fa8" opacity=".6"/>
+ <path d="M112 147h16v10a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#fff" stroke="#e3c9bd" stroke-width="1.500"/><path d="M120 148v12" stroke="#e3c9bd" stroke-width="1.500"/>
+ <path d="M66 146l-26-4M66 154l-25 5M174 146l26-4M174 154l25 5" stroke="${b}" stroke-width="2.500" stroke-linecap="round"/>
+ ${yeux}<path d="M113 129q7-4 14 0c1 4-3 7-7 8-4-1-8-4-7-8z" fill="#e8627f"/><path d="M120 137v5q-2 8-12 6M120 142q2 8 12 6" fill="none" stroke="#7a3b35" stroke-width="3" stroke-linecap="round"/>
+ <path d="M56 86c10-32 36-46 64-46s54 14 64 46c-20-9-40-13-64-13s-44 4-64 13z" fill="#9fe3d0"/><path d="M150 46c18 8 29 22 34 40-9-4-18-7-28-9z" fill="#6cc9b1"/><text x="112" y="67" text-anchor="middle" font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-size="27" font-weight="600" fill="#c2185b">Lili</text><g transform="translate(168,56) rotate(30) scale(.72) translate(-120,-50)">
+ <path d="M120 50c-10-20-34-24-38-12-3 12 16 22 38 14 22 8 41-2 38-14-4-12-28-8-38 12z" fill="#7fd6bf"/><path d="M118 50c-9-8-18-11-26-10M122 50c9-8 18-11 26-10" stroke="#4fb399" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="120" cy="50" r="8.500" fill="#4fb399"/></g>`};
+const pattes=p=>{const[a,b]=POILS[p]||POILS.Noisette;return `<g fill="${a}"><ellipse cx="92" cy="226" rx="17" ry="13"/><ellipse cx="148" cy="226" rx="17" ry="13"/></g><path d="M87 230v6M95 230v6M145 230v6M153 230v6" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`};
+
+/* ---------- État de l'écran ---------- */
+let auj=jourJ(),mo=moment(),vue='jour',moisVu=new Date(auj.getFullYear(),auj.getMonth(),1);
+const etat=()=>{const k=cleDate(auj);return (D.fait[k]??={m:{c:[]},s:{c:[]}})[mo]};
+const liste=()=>D.plan[numJ(auj)][mo];
+const requis=()=>liste().filter(e=>!e.f);
+
+function scene(saute){
+  const nuit=mo==='s',l=liste(),c=etat().c,fini=etat().ok;
+  const h=fini?(nuit?'dodo':'content'):'ouvert';
+  const mur=nuit?'#5b3b8c':'#ffb3d1',car=nuit?'#6b4a9e':'#ffc4dc';
+  let t='';for(let y=-9;y<6;y++)for(let x=-8;x<17;x++)if((x+y)&1)t+=`<rect x="${x*50-24}" y="${y*46-20}" width="46" height="42" rx="9" fill="${car}"/>`;
+  const etoiles=[[312,72],[352,92],[304,112],[338,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.300" fill="#fff"/>`).join('');
+  const fen=`<circle cx="326" cy="88" r="55" fill="#fff"/><circle cx="326" cy="88" r="47" fill="${nuit?'#2c1b57':'#a9e2f7'}"/>`+(nuit?etoiles+'<path d="M346 104a22 22 0 1 1-15-34 18 18 0 0 0 15 34z" fill="#ffe9a8"/>':'<circle cx="338" cy="76" r="17" fill="#ffd45e"/><path d="M282 104q16-14 30 0 16-12 28 2 16-8 30 0a47 47 0 0 1-86 6z" fill="#fff"/>');
+  const vus=l.slice(0,8),k=vus.length>6?.72:.95,g=Math.ceil(vus.length/2),xs=vus.map((_,i)=>i<g?144-(g-i)*46*k:258+(i-g)*46*k);
+  const prods=vus.map((e,i)=>`<g transform="translate(${xs[i]},${256-46*k}) scale(${k})"><ellipse cx="24" cy="46" rx="20" ry="4" fill="#4b1c38" opacity=".16"/>${ico(e.n)}${c.includes(e.id)?'<g class="coeur"><path d="M24 -4c-8-5-11-8-11-12a5.500 5.500 0 0 1 11-1.500A5.500 5.500 0 0 1 35-16c0 4-3 7-11 12z" fill="#ff4f8f" stroke="#fff" stroke-width="2.500"/></g>':''}</g>`).join('');
+  $('scene').innerHTML=`<rect x="-400" y="-500" width="1200" height="900" fill="${mur}"/>${t}${fen}
+   <g transform="translate(101.600,57) scale(.82)"><g class="${saute?'saute':''}">${lapin(h,D.poil)}</g></g>
+   <rect x="-400" y="246" width="1200" height="20" fill="#fff"/><rect x="-400" y="261" width="1200" height="90" fill="${nuit?'#e4d8fb':'#ffe3ee'}"/>
+   <g transform="translate(101.600,57) scale(.82)">${pattes(D.poil)}</g>${prods}`;
+}
+function bulle(){
+  const n=requis().filter(e=>!etat().c.includes(e.id)).length,fini=etat().ok;
+  $('bulle').textContent=!liste().length?'Rien de prévu ici.':fini?(mo==='m'?'Tout est fait, belle journée !':'Tout est fait, bonne nuit !'):etat().c.length?(n>1?`Encore ${n} étapes`:'Plus qu\'une étape !'):(mo==='m'?`Coucou ! ${n} étape${n>1?'s':''} ce matin`:`Coucou ! ${n} étape${n>1?'s':''} ce soir`);
+}
+function dessineJour(saute){
+  $('titre').textContent=JOURS[numJ(auj)];
+  $('hero').className='hero '+(mo==='s'?'soir':'matin');
+  $('seg-m').setAttribute('aria-pressed',mo==='m');$('seg-s').setAttribute('aria-pressed',mo==='s');
+  const c=etat().c;
+  $('etapes').innerHTML=liste().map(e=>`<li><button class="et" data-id="${esc(e.id)}" aria-pressed="${c.includes(e.id)}"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${ico(e.n)}</svg><span><b>${esc(e.n)}</b>${e.p||e.f?`<small>${esc([e.p,e.f?'facultatif':''].filter(Boolean).join(', '))}</small>`:''}</span><i class="rond">${coche}</i></button></li>`).join('')||'<li class="vide">Aucune étape dans cette routine. Ajoutes-en depuis l\'onglet Semaine.</li>';
+  bulle();scene(saute);
+}
+const verifie=()=>{const r=requis(),e=etat();const base=r.length?r:liste();e.ok=base.length>0&&base.every(x=>e.c.includes(x.id))};
+$('etapes').addEventListener('click',ev=>{const b=ev.target.closest('.et');if(!b)return;
+  const e=etat(),id=b.dataset.id,avant=e.ok;
+  e.c=e.c.includes(id)?e.c.filter(x=>x!==id):[...e.c,id];verifie();garde();
+  b.setAttribute('aria-pressed',e.c.includes(id));bulle();scene(e.ok&&!avant)});
+$('seg-m').onclick=()=>{mo='m';dessineJour()};$('seg-s').onclick=()=>{mo='s';dessineJour()};
+
+/* ---------- Semaine ---------- */
+function dessineSemaine(){
+  const li=l=>l.map(e=>`<li>${esc(e.n)}${e.p||e.f?` <i>(${esc([e.p,e.f?'facultatif':''].filter(Boolean).join(', '))})</i>`:''}</li>`).join('')||'<li><i>Rien de prévu</i></li>';
+  $('jours').innerHTML=D.plan.map((j,i)=>{const sp=j.s.some(e=>/r[eé]tin/i.test(e.n))?'Soir Retinol':j.s.some(e=>/pad/i.test(e.n))?'Soir Pore Pad':'';
+    return `<div class="jr${i===numJ(auj)?' auj':''}"><div><h3>${JOURS[i]}</h3>${sp?`<span class="tag">${sp}</span>`:''}<button class="mod" data-j="${i}" aria-label="Modifier ${JOURS[i]}">Modifier</button></div><div class="deux"><div><h4>Matin</h4><ul>${li(j.m)}</ul></div><div><h4>Soir</h4><ul>${li(j.s)}</ul></div></div></div>`}).join('');
+}
+$('jours').addEventListener('click',e=>{const b=e.target.closest('.mod');if(b)ouvre(+b.dataset.j)});
+let sur=0;$('origine').onclick=()=>{const b=$('origine');
+  if(!sur){b.textContent='Toucher encore pour confirmer';sur=setTimeout(()=>{sur=0;b.textContent='Remettre le planning d\'origine'},4000);return}
+  clearTimeout(sur);sur=0;D.plan=origine();garde();dessineSemaine();dessineJour();b.textContent='Planning d\'origine remis';setTimeout(()=>b.textContent='Remettre le planning d\'origine',2500)};
+
+/* ---------- Fenêtre « Modifier » ---------- */
+let ej=0,em='m',retire=null;
+const fl={h:'M12 19V5M6 11l6-6 6 6',b:'M12 5v14M6 13l6 6 6-6',x:'M6 6l12 12M18 6L6 18'};
+const bt=(a,i,t,off)=>`<button data-a="${a}" data-i="${i}" aria-label="${t}"${off?' disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="${fl[a]}"/></svg></button>`;
+function lignes(){const l=D.plan[ej][em];
+  $('dlg-t').textContent=JOURS[ej];$('e-m').setAttribute('aria-pressed',em==='m');$('e-s').setAttribute('aria-pressed',em==='s');$('annule').hidden=!retire;
+  $('lignes').innerHTML=l.map((e,i)=>`<div class="li"><input type="text" id="p${i}" data-i="${i}" maxlength="60" aria-label="Étape ${i+1}" value="${esc(e.n)}"><div><label><input type="checkbox" id="f${i}" data-i="${i}"${e.f?' checked':''}>Facultatif</label>${bt('h',i,'Monter',!i)}${bt('b',i,'Descendre',i===l.length-1)}${bt('x',i,'Supprimer')}</div></div>`).join('')}
+const change=()=>{garde();if(ej===numJ(auj)){const m0=mo;for(const m of['m','s']){mo=m;if(etat().c.length)verifie()}mo=m0;garde()}dessineSemaine();dessineJour()};
+function ouvre(j){ej=j;em='m';retire=null;lignes();$('dlg').showModal()}
+$('e-m').onclick=()=>{em='m';retire=null;lignes()};$('e-s').onclick=()=>{em='s';retire=null;lignes()};
+$('lignes').addEventListener('change',e=>{const x=D.plan[ej][em][e.target.dataset.i];if(!x)return;
+  if(e.target.type==='checkbox')x.f=e.target.checked;else{const v=e.target.value.trim();if(v&&v!==x.n){x.n=v;x.p=''}else e.target.value=x.n}change()});
+$('lignes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=D.plan[ej][em],i=+b.dataset.i,a=b.dataset.a;
+  if(a==='x')retire={i,e:l.splice(i,1)[0]};else{const k=a==='h'?i-1:i+1;[l[i],l[k]]=[l[k],l[i]];retire=null}change();lignes()});
+$('annule').onclick=()=>{if(retire)D.plan[ej][em].splice(retire.i,0,retire.e);retire=null;change();lignes()};
+$('aj').addEventListener('submit',e=>{e.preventDefault();const v=$('nouveau').value.trim();if(!v)return;D.plan[ej][em].push({id:'x'+Date.now(),n:v,p:'',f:false});$('nouveau').value='';retire=null;change();lignes()});
+$('ok').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+/* ---------- Suivi ---------- */
+const ok=(d,k)=>!!D.fait[cleDate(d)]?.[k]?.ok;
+function serie(){const d=new Date(auj);let n=0;if(!ok(d,'m')&&!ok(d,'s'))d.setDate(d.getDate()-1);while(ok(d,'m')||ok(d,'s')){n++;d.setDate(d.getDate()-1)}return n}
+function dessineSuivi(){
+  const n=serie();$('nb').textContent=n;$('nbt').textContent=n?`jour${n>1?'s':''} de suite avec au moins une routine finie`:'Ta série démarre dès ta première routine finie';
+  const a=moisVu.getFullYear(),m=moisVu.getMonth(),t=moisVu.toLocaleDateString('fr',{month:'long',year:'numeric'});
+  $('mois').textContent=t[0].toUpperCase()+t.slice(1);$('suiv').disabled=a===auj.getFullYear()&&m===auj.getMonth();
+  let h=['L','M','M','J','V','S','D'].map(x=>`<em>${x}</em>`).join('')+'<b></b>'.repeat(numJ(moisVu));
+  for(let j=1,f=new Date(a,m+1,0).getDate();j<=f;j++){const d=new Date(a,m,j),M=ok(d,'m'),S=ok(d,'s');
+    h+=`<i class="${M?'m ':''}${S?'s ':''}${cleDate(d)===cleDate(auj)?'auj':d>auj?'f':''}" aria-label="${j} : ${M&&S?'matin et soir finis':M?'matin fini':S?'soir fini':'rien de fini'}">${j}</i>`}
+  $('cal').innerHTML=h;
+  $('poils').innerHTML=Object.keys(POILS).map(p=>`<button data-p="${p}" aria-pressed="${p===D.poil}"><svg viewBox="20 -52 200 230" aria-hidden="true">${lapin('ouvert',p)}</svg>${p}</button>`).join('');
+}
+$('prec').onclick=()=>{moisVu.setMonth(moisVu.getMonth()-1);dessineSuivi()};$('suiv').onclick=()=>{moisVu.setMonth(moisVu.getMonth()+1);dessineSuivi()};
+$('poils').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.poil=b.dataset.p;garde();dessineSuivi();scene(true)});
+
+/* ---------- Navigation ---------- */
+function va(v){vue=v;document.body.dataset.v=v;for(const x of['jour','semaine','suivi']){$('v-'+x).hidden=x!==v;x===v?$('n-'+x).setAttribute('aria-current','page'):$('n-'+x).removeAttribute('aria-current')}
+  if(v==='jour')dessineJour();if(v==='semaine')dessineSemaine();if(v==='suivi')dessineSuivi();scrollTo(0,0)}
+for(const x of['jour','semaine','suivi'])$('n-'+x).onclick=()=>va(x);
+// Quand elle rouvre l'appli : on repasse sur le bon jour et le bon moment.
+let dernier=cleDate(auj)+mo;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const d=jourJ(),k=cleDate(d)+moment();if(k===dernier)return;dernier=k;auj=d;mo=moment();moisVu=new Date(d.getFullYear(),d.getMonth(),1);if(!$('dlg').open)va(vue)});
+va('jour');
+if('serviceWorker' in navigator&&window.top===window&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
